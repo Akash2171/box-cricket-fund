@@ -43,11 +43,20 @@ export async function onRequestPost({ request, env }) {
   }
 
   // The match must exist on the site (live copy first, then the built file).
+  let ev = null, checked = false;
   try {
     const live = await env.DONATIONS.get("data");
     const d = live ? JSON.parse(live) : await (await env.ASSETS.fetch(new URL("/data/events.json", request.url))).json();
-    if (!(d.events || []).some((e) => e.id === event)) return json({ error: "That match was not found." }, 400);
+    ev = (d.events || []).find((e) => e.id === event) || null;
+    checked = true;
   } catch { /* if the check fails, still accept: organiser reviews everything */ }
+  if (checked && !ev) return json({ error: "That match was not found." }, 400);
+
+  // Not less than the per-player amount set for the match.
+  const min = ev ? Math.round(Number(ev.perPlayer) || 0) : 0;
+  if (min > 0 && amount < min) {
+    return json({ error: `The minimum per player for this match is ₹${min.toLocaleString("en-IN")}.` }, 400);
+  }
 
   const existing = await env.DONATIONS.list({ prefix: `p:${event}:`, limit: 300 });
   if (!existing.list_complete || existing.keys.length >= 300) {

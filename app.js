@@ -99,8 +99,9 @@
       <p class="ghint">Paid already? Add your name so the organiser can confirm it and it shows on this page.</p>
       <div class="grow">
         <label>Your name<input name="name" type="text" maxlength="40" required autocomplete="name"></label>
-        <label>Amount paid (${esc(cur)})<input name="amount" type="number" min="1" max="100000" inputmode="numeric" required value="${esc(ev.perPlayer || "")}"></label>
+        <label>Amount paid (${esc(cur)})<input name="amount" type="number" min="${Math.max(1, Math.round(Number(ev.perPlayer) || 0))}" max="100000" inputmode="numeric" required value="${esc(ev.perPlayer || "")}"></label>
       </div>
+      ${Number(ev.perPlayer) > 0 ? `<p class="ghint">Minimum ${money(ev.perPlayer)} per player. You can pay more if you like.</p>` : ""}
       <label><span>UPI transaction ID <span class="muted">(optional, helps the organiser match it)</span></span><input name="ref" type="text" maxlength="30" autocomplete="off"></label>
       <label class="chk"><input name="anon" type="checkbox"> Show me as “Anonymous” on the site</label>
       <input name="website" class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
