@@ -24,37 +24,6 @@
           "date": "2026-12-10"
         }
       ]
-    },
-    {
-      "id": "2026-12-06-weekend",
-      "title": "Weekend Box Cricket – Match Day 2",
-      "date": "2026-12-06",
-      "time": "7:00 AM – 10:00 AM",
-      "venue": "Sample Turf Arena (replace with real venue)",
-      "fundraisingLink": "https://example.com/replace-with-your-payment-link",
-      "upiId": "yourname@upi",
-      "perPlayer": 300,
-      "target": 6000,
-      "raised": 6300,
-      "contributors": 21,
-      "notes": "",
-      "expenses": [
-        {
-          "item": "Turf booking (3 hrs)",
-          "amount": 4500,
-          "date": "2026-12-06"
-        },
-        {
-          "item": "Tennis balls (6)",
-          "amount": 600,
-          "date": "2026-12-05"
-        },
-        {
-          "item": "Water & refreshments",
-          "amount": 750,
-          "date": "2026-12-06"
-        }
-      ]
     }
   ]
 }
