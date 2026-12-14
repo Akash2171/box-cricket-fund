@@ -14,8 +14,8 @@
       "upiId": "",
       "perPlayer": 150,
       "target": 2400,
-      "raised": 450,
-      "contributors": 3,
+      "raised": 600,
+      "contributors": 4,
       "notes": "",
       "expenses": [
         {
@@ -33,6 +33,11 @@
         },
         {
           "name": "Bhagnani ansh",
+          "amount": 150,
+          "date": "2026-12-14"
+        },
+        {
+          "name": "Akash Panchal",
           "amount": 150,
           "date": "2026-12-14"
         },
