@@ -38,6 +38,14 @@ From now on, **every change you save on GitHub goes live automatically** within 
 
 ## 3. Updating the site (every match)
 
+### Easiest: the organiser page (works on phone)
+Open `https://<your-site>/admin.html` (also linked as **Organiser login** at the bottom of the site).
+Sign in once with a GitHub fine-grained token (the page shows how: repository **box-cricket-fund** only, **Contents: Read and write**).
+Then you can add/edit/delete matches, record payments and expenses. Each save is a commit to GitHub, and the site updates in about a minute.
+
+If you also edit files on your computer, run `git pull` first so you have the latest changes made from the organiser page.
+
+### Or edit the file directly on GitHub
 Open `data/events.json` on github.com, click the ✏️ pencil icon, edit, then click **Commit changes**.
 
 ### Add a new match

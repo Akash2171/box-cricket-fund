@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organiser – Box Cricket Fund</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23e63946'/><path d='M30 18q20 32 0 64M70 18q-20 32 0 64' stroke='white' stroke-width='4' fill='none' stroke-dasharray='6 5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="logo" href="./"><span class="dot"></span><span>Organiser</span></a>
+      <nav>
+        <a href="./" target="_blank" rel="noopener">View site</a>
+        <button id="logout" class="btn ghost sm" type="button" hidden>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap adm">
+    <!-- Sign in -->
+    <section id="login" class="panel" hidden>
+      <h1>Organiser sign-in</h1>
+      <p class="muted">Changes you make here are saved to your GitHub repository, and the public site updates about a minute later. You sign in once per phone or computer.</p>
+
+      <details class="help">
+        <summary>How to get your access token (one time)</summary>
+        <ol>
+          <li>On GitHub, open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
+          <li>Token name: <b>box cricket admin</b>. Expiration: choose up to 1 year.</li>
+          <li>Repository access: <b>Only select repositories</b> → pick <b>box-cricket-fund</b>.</li>
+          <li>Permissions → Repository permissions → <b>Contents</b>: <b>Read and write</b>.</li>
+          <li>Click <b>Generate token</b>, copy it, and paste it below.</li>
+        </ol>
+        <p class="muted">The token is stored only in this browser. Don't sign in on a shared device, and use Log out when done there.</p>
+      </details>
+
+      <form id="loginForm" class="form">
+        <label>GitHub access token
+          <input id="token" type="password" autocomplete="off" required placeholder="github_pat_…">
+        </label>
+        <label>Repository
+          <input id="repo" type="text" required value="Akash2171/box-cricket-fund">
+        </label>
+        <button class="btn" type="submit">Sign in</button>
+        <p id="loginMsg" class="msg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Match list -->
+    <section id="app" hidden>
+      <div class="toolbar">
+        <h1 id="appTitle">Matches</h1>
+        <button id="newBtn" class="btn" type="button">+ New match</button>
+      </div>
+      <p id="summary" class="muted"></p>
+      <div id="list" class="list"></div>
+
+      <details class="panel group">
+        <summary>Group details</summary>
+        <form id="groupForm" class="form">
+          <label>Group name <input id="g-name" type="text" required></label>
+          <label>Tagline <input id="g-tag" type="text"></label>
+          <label>Note at bottom of page <input id="g-note" type="text"></label>
+          <label>Currency symbol <input id="g-cur" type="text" maxlength="4"></label>
+          <button class="btn" type="submit">Save group details</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Match editor -->
+    <section id="editor" class="panel" hidden>
+      <h1 id="edTitle">New match</h1>
+      <form id="edForm" class="form">
+        <label>Match title <input id="f-title" type="text" required placeholder="Weekend Box Cricket – Match Day 4"></label>
+        <div class="row">
+          <label>Date <input id="f-date" type="date" required></label>
+          <label>Time <input id="f-time" type="text" placeholder="7:00 AM – 10:00 AM"></label>
+        </div>
+        <label>Venue <input id="f-venue" type="text" placeholder="Turf name, area"></label>
+        <label>Payment link <input id="f-link" type="url" placeholder="https://…  (optional)"></label>
+        <label>UPI ID <input id="f-upi" type="text" placeholder="yourname@okbank (optional)"></label>
+        <div class="row">
+          <label>Per player (₹) <input id="f-per" type="number" min="0" inputmode="numeric"></label>
+          <label>Target (₹) <input id="f-target" type="number" min="0" inputmode="numeric"></label>
+        </div>
+        <div class="row">
+          <label>Raised so far (₹) <input id="f-raised" type="number" min="0" inputmode="numeric"></label>
+          <label>People paid <input id="f-people" type="number" min="0" inputmode="numeric"></label>
+        </div>
+        <label>Notes <textarea id="f-notes" rows="2" placeholder="Bring white T-shirts…"></textarea></label>
+
+        <h2 class="sub">Expenses</h2>
+        <div id="expRows" class="exp"></div>
+        <button id="addExp" class="btn ghost" type="button">+ Add expense line</button>
+
+        <div class="edActs">
+          <button class="btn" type="submit">Save match</button>
+          <button id="cancelEd" class="btn ghost" type="button">Cancel</button>
+          <button id="delBtn" class="btn danger" type="button" hidden>Delete match</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="loading" class="panel" hidden><p class="muted">Loading…</p></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
