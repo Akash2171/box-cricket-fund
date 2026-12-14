@@ -14,14 +14,21 @@
       "upiId": "aksawsm@ybl",
       "perPlayer": 150,
       "target": 2400,
-      "raised": 0,
-      "contributors": 0,
+      "raised": 150,
+      "contributors": 1,
       "notes": "",
       "expenses": [
         {
           "item": "Turf charges",
           "amount": 2400,
           "date": "2026-12-19"
+        }
+      ],
+      "donors": [
+        {
+          "name": "Akash Panchal",
+          "amount": 150,
+          "date": "2026-12-14"
         }
       ]
     }
