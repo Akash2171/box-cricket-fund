@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Cricket Fund</title>
+  <meta name="claude:search" content="A fundraising page for a box cricket group. It lists upcoming matches with a live countdown, contribute and UPI payment buttons, and shows for each match how much was raised, what was spent item by item, and the balance left. Floodlit night-match look with an animated cricket ball hitting the stumps, count-up totals and animated progress bars.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23e63946'/><path d='M30 18q20 32 0 64M70 18q-20 32 0 64' stroke='white' stroke-width='4' fill='none' stroke-dasharray='6 5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="logo" href="#top"><span class="dot"></span><span id="logoName">Box Cricket Fund</span></a>
+      <nav><a href="#matches">Matches</a><a href="#spending">Spending</a><a href="#past-matches">Past</a></nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="kicker" id="tagline"></p>
+        <h1 id="groupName">Box Cricket Fund</h1>
+        <div id="next" class="next"><p class="muted">Loading the next match…</p></div>
+      </div>
+
+      <svg class="scene" viewBox="0 0 480 400" role="img" aria-label="A cricket ball flying under floodlights and knocking the bails off the stumps">
+        <defs>
+          <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8a55"/><stop offset="1" stop-color="#e3d19d"/></linearGradient>
+          <radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="rgba(243,239,228,.1)"/></pattern>
+        </defs>
+
+        <rect x="20" y="60" width="440" height="330" rx="20" fill="#0c3324"/>
+        <ellipse cx="240" cy="400" rx="260" ry="120" fill="#11563a"/>
+        <rect x="20" y="60" width="440" height="330" rx="20" fill="url(#net)" stroke="rgba(243,239,228,.22)"/>
+
+        <polygon class="beam" points="62,58 108,58 270,390 110,390" fill="url(#bm)"/>
+        <polygon class="beam b2" points="372,58 418,58 370,390 210,390" fill="url(#bm)"/>
+        <circle cx="85" cy="48" r="46" fill="url(#gl)" opacity=".35"/>
+        <circle cx="395" cy="48" r="46" fill="url(#gl)" opacity=".35"/>
+        <rect x="58" y="38" width="54" height="20" rx="5" fill="#eef3f0"/>
+        <rect x="368" y="38" width="54" height="20" rx="5" fill="#eef3f0"/>
+
+        <polygon points="196,390 292,390 262,150 226,150" fill="url(#pt)"/>
+        <line x1="222" y1="172" x2="266" y2="172" stroke="#fff" stroke-width="2" opacity=".8"/>
+        <line x1="192" y1="358" x2="296" y2="358" stroke="#fff" stroke-width="2" opacity=".8"/>
+
+        <path class="trail" d="M110 380 Q 150 40 244 128" fill="none" stroke="rgba(243,239,228,.4)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 10"/>
+
+        <g class="stumps" fill="#f3efe4">
+          <rect x="236.5" y="112" width="3.5" height="40" rx="1.5"/>
+          <rect x="242.5" y="112" width="3.5" height="40" rx="1.5"/>
+          <rect x="248.5" y="112" width="3.5" height="40" rx="1.5"/>
+        </g>
+        <rect class="bails" x="235" y="108" width="18.5" height="3" rx="1.5" fill="#f3efe4"/>
+        <circle class="burst" cx="244" cy="126" r="20" fill="none" stroke="#ff6b5e" stroke-width="3"/>
+
+        <g id="ball">
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1.6;1;.65;.65" keyTimes="0;.45;.88;1" dur="2.8s" repeatCount="indefinite"/>
+            <g>
+              <circle r="11" fill="#e63946"/>
+              <path d="M-6 -9 Q1 0 -6 9 M6 -9 Q-1 0 6 9" stroke="#fff" stroke-width="1.3" fill="none" stroke-dasharray="2 2"/>
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".6s" repeatCount="indefinite"/>
+            </g>
+          </g>
+          <animateMotion dur="2.8s" repeatCount="indefinite" path="M110 380 Q 150 40 244 128" keyPoints="0;1;1" keyTimes="0;.88;1" calcMode="linear"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.9;1" dur="2.8s" repeatCount="indefinite"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap totals reveal" id="totals" aria-label="Overall fund summary">
+    <div class="ring" id="ring"><div><b id="ringPct" data-count="0" data-fmt="pct">0%</b><span>of fund used</span></div></div>
+    <div class="stat"><span>Total raised</span><b id="totalRaised" data-count="0">₹0</b></div>
+    <div class="stat"><span>Total spent</span><b id="totalSpent" data-count="0">₹0</b></div>
+    <div class="stat hi"><span>Balance in fund</span><b id="totalBalance" data-count="0">₹0</b></div>
+  </section>
+
+  <main class="wrap">
+    <section id="matches">
+      <h2 class="sec">Upcoming matches</h2>
+      <div id="upcoming" class="cards"></div>
+    </section>
+
+    <section id="spending">
+      <h2 class="sec">Raised vs spent, match by match</h2>
+      <div id="bars" class="bars reveal"></div>
+    </section>
+
+    <section id="past-matches">
+      <h2 class="sec">Past matches</h2>
+      <div id="past" class="cards"></div>
+    </section>
+
+    <p id="contactNote" class="contact"></p>
+  </main>
+
+  <footer class="wrap footer"><span id="updated"></span></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

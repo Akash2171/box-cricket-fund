@@ -1,0 +1,64 @@
+{
+  "groupName": "Box Cricket Club",
+  "tagline": "Play together. Pay together. Every rupee accounted for.",
+  "currency": "₹",
+  "contactNote": "Questions about the fund? Message the organiser on the group chat.",
+
+  "events": [
+    {
+      "id": "2026-12-20-weekend",
+      "title": "Weekend Box Cricket – Match Day 3",
+      "date": "2026-12-20",
+      "time": "7:00 AM – 10:00 AM",
+      "venue": "Sample Turf Arena (replace with real venue)",
+      "fundraisingLink": "https://example.com/replace-with-your-payment-link",
+      "upiId": "yourname@upi",
+      "perPlayer": 300,
+      "target": 6000,
+      "raised": 4200,
+      "contributors": 14,
+      "notes": "Bring white T-shirts. Teams will be picked at the venue.",
+      "expenses": [
+        { "item": "Turf booking advance", "amount": 2000, "date": "2026-12-10" }
+      ]
+    },
+    {
+      "id": "2026-12-06-weekend",
+      "title": "Weekend Box Cricket – Match Day 2",
+      "date": "2026-12-06",
+      "time": "7:00 AM – 10:00 AM",
+      "venue": "Sample Turf Arena (replace with real venue)",
+      "fundraisingLink": "https://example.com/replace-with-your-payment-link",
+      "upiId": "yourname@upi",
+      "perPlayer": 300,
+      "target": 6000,
+      "raised": 6300,
+      "contributors": 21,
+      "notes": "",
+      "expenses": [
+        { "item": "Turf booking (3 hrs)", "amount": 4500, "date": "2026-12-06" },
+        { "item": "Tennis balls (6)", "amount": 600, "date": "2026-12-05" },
+        { "item": "Water & refreshments", "amount": 750, "date": "2026-12-06" }
+      ]
+    },
+    {
+      "id": "2026-11-22-weekend",
+      "title": "Weekend Box Cricket – Match Day 1",
+      "date": "2026-11-22",
+      "time": "6:30 AM – 9:30 AM",
+      "venue": "Sample Turf Arena (replace with real venue)",
+      "fundraisingLink": "",
+      "upiId": "",
+      "perPlayer": 300,
+      "target": 5400,
+      "raised": 5400,
+      "contributors": 18,
+      "notes": "",
+      "expenses": [
+        { "item": "Turf booking (3 hrs)", "amount": 4500, "date": "2026-11-22" },
+        { "item": "Stumps set", "amount": 450, "date": "2026-11-20" },
+        { "item": "Water bottles", "amount": 300, "date": "2026-11-22" }
+      ]
+    }
+  ]
+}
