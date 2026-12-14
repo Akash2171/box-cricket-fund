@@ -24,33 +24,7 @@
           "date": "2026-12-19"
         }
       ],
-      "donors": [
-        {
-          "name": "Akash Panchal",
-          "amount": 150,
-          "date": "2026-12-14"
-        },
-        {
-          "name": "Hitesh Sharma",
-          "amount": 150,
-          "date": "2026-12-14"
-        },
-        {
-          "name": "HITESH GIRDHARLAL SHARMA",
-          "amount": 10,
-          "date": "2026-12-14"
-        },
-        {
-          "name": "Akash Panchal",
-          "amount": 50,
-          "date": "2026-12-14"
-        },
-        {
-          "name": "ansh bhagnani",
-          "amount": 150,
-          "date": "2026-12-14"
-        }
-      ]
+      "donors": []
     }
   ]
 }
