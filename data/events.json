@@ -3,7 +3,6 @@
   "tagline": "Play together. Pay together. Every rupee accounted for.",
   "currency": "₹",
   "contactNote": "Questions about the fund? Message the organiser on the group chat.",
-
   "events": [
     {
       "id": "2026-12-20-weekend",
@@ -19,7 +18,11 @@
       "contributors": 14,
       "notes": "Bring white T-shirts. Teams will be picked at the venue.",
       "expenses": [
-        { "item": "Turf booking advance", "amount": 2000, "date": "2026-12-10" }
+        {
+          "item": "Turf booking advance",
+          "amount": 2000,
+          "date": "2026-12-10"
+        }
       ]
     },
     {
@@ -36,28 +39,21 @@
       "contributors": 21,
       "notes": "",
       "expenses": [
-        { "item": "Turf booking (3 hrs)", "amount": 4500, "date": "2026-12-06" },
-        { "item": "Tennis balls (6)", "amount": 600, "date": "2026-12-05" },
-        { "item": "Water & refreshments", "amount": 750, "date": "2026-12-06" }
-      ]
-    },
-    {
-      "id": "2026-11-22-weekend",
-      "title": "Weekend Box Cricket – Match Day 1",
-      "date": "2026-11-22",
-      "time": "6:30 AM – 9:30 AM",
-      "venue": "Sample Turf Arena (replace with real venue)",
-      "fundraisingLink": "",
-      "upiId": "",
-      "perPlayer": 300,
-      "target": 5400,
-      "raised": 5400,
-      "contributors": 18,
-      "notes": "",
-      "expenses": [
-        { "item": "Turf booking (3 hrs)", "amount": 4500, "date": "2026-11-22" },
-        { "item": "Stumps set", "amount": 450, "date": "2026-11-20" },
-        { "item": "Water bottles", "amount": 300, "date": "2026-11-22" }
+        {
+          "item": "Turf booking (3 hrs)",
+          "amount": 4500,
+          "date": "2026-12-06"
+        },
+        {
+          "item": "Tennis balls (6)",
+          "amount": 600,
+          "date": "2026-12-05"
+        },
+        {
+          "item": "Water & refreshments",
+          "amount": 750,
+          "date": "2026-12-06"
+        }
       ]
     }
   ]
