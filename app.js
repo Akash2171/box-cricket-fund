@@ -80,13 +80,28 @@
         ? `upi://pay?pa=${encodeURIComponent(ev.upiId)}&pn=${encodeURIComponent(name)}` +
           (ev.perPlayer ? `&am=${encodeURIComponent(ev.perPlayer)}` : "") + "&cu=INR"
         : "";
-      if (!link && !ev.upiId) return "";
       return `<div class="cta">
         ${link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Contribute${ev.perPlayer ? " " + money(ev.perPlayer) : ""}</a>` : ""}
         ${upiLink ? `<a class="btn ghost" href="${esc(upiLink)}">Pay by UPI app</a>` : ""}
+        <button class="btn ghost" type="button" data-give="${esc(ev.id)}">I've paid – add my name</button>
         ${ev.upiId ? `<span class="upi">UPI ID <code>${esc(ev.upiId)}</code><button class="btn ghost sm" type="button" data-copy="${esc(ev.upiId)}">Copy</button></span>` : ""}
       </div>`;
     };
+
+    // ---- "I've paid" self-entry form ----
+    const giveForm = (ev) => `
+      <form class="give" data-ev="${esc(ev.id)}" hidden>
+        <p class="ghint">Paid already? Add your name so the organiser can confirm it and it shows on this page.</p>
+        <div class="grow">
+          <label>Your name<input name="name" type="text" maxlength="40" required autocomplete="name"></label>
+          <label>Amount paid (${esc(cur)})<input name="amount" type="number" min="1" max="100000" inputmode="numeric" required value="${esc(ev.perPlayer || "")}"></label>
+        </div>
+        <label>UPI transaction ID <span class="muted">(optional, helps the organiser match it)</span><input name="ref" type="text" maxlength="30" autocomplete="off"></label>
+        <label class="chk"><input name="anon" type="checkbox"> Show me as “Anonymous” on the site</label>
+        <input name="website" class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cta"><button class="btn" type="submit">Submit</button><button class="btn ghost" type="button" data-close-give>Cancel</button></div>
+        <p class="fmsg" role="status"></p>
+      </form>`;
 
     // ---- Hero: next match + countdown ----
     const nx = upcoming[0];
@@ -153,7 +168,13 @@
           </div>
           ${ev.target ? `<div class="prog" role="progressbar" aria-label="Raised towards target" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="--w:${pct}%"></i></div>
             <p class="plabel">${money(ev.raised)} of ${money(ev.target)} target · ${pct}%</p>` : ""}
-          ${ev.isUpcoming ? payButtons(ev) : ""}
+          ${ev.isUpcoming ? payButtons(ev) + giveForm(ev) : ""}
+          <details class="donors" data-ev="${esc(ev.id)}">
+            <summary>Contributors · <span class="dcount">${(ev.donors || []).length}</span></summary>
+            <ul class="dl">${(ev.donors || []).map((p, j) => `<li style="--i:${j}"><span>${esc(p.anon ? "Anonymous" : p.name)}</span><b>${money(p.amount)}</b></li>`).join("")}</ul>
+            <ul class="dl pend"></ul>
+            ${(ev.donors || []).length ? "" : '<p class="empty dnone">No names added yet.</p>'}
+          </details>
           <details>
             <summary>Where the money went · ${ev.expenses.length} item${ev.expenses.length === 1 ? "" : "s"}</summary>
             <table>
@@ -183,6 +204,70 @@
           </div>`;
         }).join("")
       : '<p class="empty">Nothing to show yet.</p>';
+
+    // ---- Entries waiting for the organiser's confirmation ----
+    const loadPending = async () => {
+      let pending = [];
+      try {
+        const r = await fetch("/api/donations", { cache: "no-store" });
+        if (!r.ok) return;
+        pending = (await r.json()).pending || [];
+      } catch { return; }
+      document.querySelectorAll("details.donors").forEach((box) => {
+        const ev = events.find((e) => e.id === box.dataset.ev);
+        const mine = pending.filter((p) => p.event === box.dataset.ev);
+        box.querySelector(".pend").innerHTML = mine.map((p) =>
+          `<li class="wait"><span>${esc(p.name)} <em>awaiting confirmation</em></span><b>${money(p.amount)}</b></li>`).join("");
+        box.querySelector(".dcount").textContent = ((ev && ev.donors) || []).length + mine.length;
+        const none = box.querySelector(".dnone");
+        if (none) none.hidden = mine.length > 0;
+      });
+    };
+    loadPending();
+
+    document.addEventListener("click", (e) => {
+      const open = e.target.closest("[data-give]");
+      if (open) {
+        const f = document.querySelector(`#upcoming form.give[data-ev="${CSS.escape(open.dataset.give)}"]`);
+        if (!f) return;
+        f.hidden = false;
+        f.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        setTimeout(() => f.querySelector("input[name=name]").focus({ preventScroll: true }), 350);
+        return;
+      }
+      const close = e.target.closest("[data-close-give]");
+      if (close) close.closest("form.give").hidden = true;
+    });
+
+    document.addEventListener("submit", async (e) => {
+      const f = e.target.closest("form.give");
+      if (!f) return;
+      e.preventDefault();
+      const msg = f.querySelector(".fmsg");
+      const btn = f.querySelector("button[type=submit]");
+      const v = Object.fromEntries(new FormData(f));
+      btn.disabled = true;
+      msg.className = "fmsg";
+      msg.textContent = "Sending…";
+      try {
+        const r = await fetch("/api/donations", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ event: f.dataset.ev, name: v.name, amount: v.amount, ref: v.ref, anon: !!v.anon, website: v.website })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || "Could not send. Please message the organiser.");
+        f.reset();
+        msg.className = "fmsg ok";
+        msg.textContent = "Thank you! Your name will appear once the organiser confirms the payment.";
+        loadPending();
+      } catch (err) {
+        msg.className = "fmsg err";
+        msg.textContent = err.message.includes("fetch") ? "Could not send. Check your connection and try again." : err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     // ---- Count-up + reveal on scroll ----
     const countUp = (el) => {

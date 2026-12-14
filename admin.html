@@ -60,6 +60,14 @@
         <button id="newBtn" class="btn" type="button">+ New match</button>
       </div>
       <p id="summary" class="muted"></p>
+
+      <section id="pendingBox" class="panel pendbox" hidden>
+        <div class="toolbar"><h2 class="sub">Waiting for confirmation</h2><button id="refreshPend" class="btn ghost sm" type="button">Refresh</button></div>
+        <p class="muted">People who say they've paid. Check your UPI app or bank, then approve or reject.</p>
+        <div id="pending" class="plist"></div>
+      </section>
+      <p id="pendNote" class="muted" hidden></p>
+
       <div id="list" class="list"></div>
 
       <details class="panel group">
@@ -95,6 +103,11 @@
           <label>People paid <input id="f-people" type="number" min="0" inputmode="numeric"></label>
         </div>
         <label>Notes <textarea id="f-notes" rows="2" placeholder="Bring white T-shirts…"></textarea></label>
+
+        <h2 class="sub">Contributors</h2>
+        <p class="muted">Shown on the site. “Raised so far” above is the total — keep it in step when you change names here.</p>
+        <div id="donRows" class="exp"></div>
+        <button id="addDon" class="btn ghost" type="button">+ Add contributor</button>
 
         <h2 class="sub">Expenses</h2>
         <div id="expRows" class="exp"></div>

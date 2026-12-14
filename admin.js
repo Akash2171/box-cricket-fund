@@ -122,6 +122,7 @@
       $("loginMsg").textContent = "";
       renderList();
       show("app");
+      loadPending();
       toast("Signed in ✓");
     } catch (err) {
       $("loginMsg").textContent = err.message === "conflict" ? "Unexpected error. Try again." : err.message;
@@ -173,6 +174,7 @@
 
   const quickForms = {
     pay: () => `<form class="quick" data-kind="pay">
+        <label>Contributor name (optional, shown on site)<input name="name" type="text" maxlength="40"></label>
         <div class="row">
           <label>Amount received (₹)<input name="amount" type="number" min="1" inputmode="numeric" required></label>
           <label>People<input name="people" type="number" min="0" inputmode="numeric" value="1"></label>
@@ -215,6 +217,7 @@
         if (!ev) throw new Error("That match no longer exists.");
         ev.raised = num(ev.raised) + num(v.amount);
         ev.contributors = num(ev.contributors) + num(v.people);
+        if (v.name && v.name.trim()) (ev.donors = ev.donors || []).push({ name: v.name.trim(), amount: num(v.amount), date: todayISO() });
       }, `Payment ${num(v.amount)} for ${id}`);
     } else {
       ok = await mutate((d) => {
@@ -236,11 +239,15 @@
   const fields = { title: "f-title", date: "f-date", time: "f-time", venue: "f-venue", fundraisingLink: "f-link", upiId: "f-upi", perPlayer: "f-per", target: "f-target", raised: "f-raised", contributors: "f-people", notes: "f-notes" };
   const numeric = ["perPlayer", "target", "raised", "contributors"];
 
-  const expRow = (x = {}) => {
+  const expRow = (x = {}, kind = "exp") => {
     const div = document.createElement("div");
     div.className = "exp-row";
+    if (x.anon) div.dataset.anon = "1";
+    if (x.ref) div.dataset.ref = x.ref;
     div.innerHTML = `
-      <label>Item<input data-k="item" type="text" value="${esc(x.item || "")}" placeholder="Turf booking"></label>
+      ${kind === "don"
+        ? `<label>Name<input data-k="name" type="text" maxlength="40" value="${esc(x.name || "")}"></label>`
+        : `<label>Item<input data-k="item" type="text" value="${esc(x.item || "")}" placeholder="Turf booking"></label>`}
       <label>Amount<input data-k="amount" type="number" min="0" inputmode="numeric" value="${esc(x.amount ?? "")}"></label>
       <label>Date<input data-k="date" type="date" value="${esc(x.date || "")}"></label>
       <button class="x" type="button" aria-label="Remove expense line">×</button>`;
@@ -256,6 +263,8 @@
     for (const [k, fid] of Object.entries(fields)) $(fid).value = src[k] ?? "";
     $("expRows").innerHTML = "";
     (ev ? ev.expenses || [] : []).forEach((x) => $("expRows").appendChild(expRow(x)));
+    $("donRows").innerHTML = "";
+    (ev ? ev.donors || [] : []).forEach((x) => $("donRows").appendChild(expRow(x, "don")));
     $("delBtn").hidden = !ev;
     $("delBtn").classList.remove("armed");
     $("delBtn").textContent = "Delete match";
@@ -270,9 +279,14 @@
     $("expRows").appendChild(r);
     r.querySelector("input").focus();
   });
-  $("expRows").addEventListener("click", (e) => {
-    if (e.target.closest(".x")) e.target.closest(".exp-row").remove();
+  $("addDon").addEventListener("click", () => {
+    const r = expRow({ date: todayISO() }, "don");
+    $("donRows").appendChild(r);
+    r.querySelector("input").focus();
   });
+  ["expRows", "donRows"].forEach((id) => $(id).addEventListener("click", (e) => {
+    if (e.target.closest(".x")) e.target.closest(".exp-row").remove();
+  }));
 
   $("edForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -288,6 +302,18 @@
         date: r.querySelector('[data-k="date"]').value
       }))
       .filter((x) => x.item || x.amount);
+    vals.donors = [...$("donRows").querySelectorAll(".exp-row")]
+      .map((r) => {
+        const o = {
+          name: r.querySelector('[data-k="name"]').value.trim(),
+          amount: num(r.querySelector('[data-k="amount"]').value),
+          date: r.querySelector('[data-k="date"]').value
+        };
+        if (r.dataset.anon) o.anon = true;
+        if (r.dataset.ref) o.ref = r.dataset.ref;
+        return o;
+      })
+      .filter((x) => x.name || x.amount);
 
     const id = editingId;
     const ok = await mutate((d) => {
@@ -318,6 +344,76 @@
     if (ok) { renderList(); show("app"); }
   });
 
+  // ---------- Self-entered contributions waiting for approval ----------
+  let pendingItems = [];
+  const api = (method, q = "") =>
+    fetch("/api/donations" + q, { method, cache: "no-store", headers: { Authorization: `Bearer ${cfg.token}` } });
+
+  async function loadPending() {
+    const note = $("pendNote");
+    note.hidden = true;
+    let r;
+    try { r = await api("GET"); } catch { return; }
+    if (r.status === 503 || r.status === 404 || r.status === 405) {
+      $("pendingBox").hidden = true;
+      note.hidden = false;
+      note.textContent = "Contributors can't add their own names yet: the one-time Cloudflare KV setup is still needed (see README).";
+      return;
+    }
+    if (r.status === 401) {
+      $("pendingBox").hidden = true;
+      note.hidden = false;
+      note.textContent = "Could not load contributor entries: this token doesn't belong to the site owner's GitHub account.";
+      return;
+    }
+    if (!r.ok) return;
+    pendingItems = (await r.json()).pending || [];
+    $("pendingBox").hidden = !pendingItems.length;
+    const title = (eid) => (data.events.find((e) => e.id === eid) || {}).title || "Unknown match";
+    $("pending").innerHTML = pendingItems.map((p) => `
+      <div class="pitem" data-pid="${esc(p.id)}">
+        <div>
+          <div><b>${esc(p.name)}</b>${p.anon ? ' <span class="muted">(wants to be shown as Anonymous)</span>' : ""}<b class="amt">${money(num(p.amount))}</b></div>
+          <p>${esc(title(p.event))} · ${esc(new Date(p.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }))}${p.ref ? " · UPI ref " + esc(p.ref) : ""}</p>
+        </div>
+        <div class="acts">
+          <button class="btn sm" type="button" data-pact="ok">Approve</button>
+          <button class="btn ghost sm" type="button" data-pact="no">Reject</button>
+        </div>
+      </div>`).join("");
+  }
+
+  $("refreshPend").addEventListener("click", loadPending);
+
+  $("pending").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-pact]");
+    if (!b) return;
+    const p = pendingItems.find((x) => x.id === b.closest(".pitem").dataset.pid);
+    if (!p) return;
+    if (b.dataset.pact === "ok") {
+      const ok = await mutate((d) => {
+        const ev = d.events.find((x) => x.id === p.event);
+        if (!ev) throw new Error("That match no longer exists — reject this entry instead.");
+        ev.raised = num(ev.raised) + num(p.amount);
+        ev.contributors = num(ev.contributors) + 1;
+        const donor = { name: p.name, amount: num(p.amount), date: String(p.at).slice(0, 10) };
+        if (p.anon) donor.anon = true;
+        if (p.ref) donor.ref = p.ref;
+        (ev.donors = ev.donors || []).push(donor);
+      }, `Approve contribution ${num(p.amount)} from ${p.name}`);
+      if (!ok) return;
+      renderList();
+    }
+    try {
+      const r = await api("DELETE", "?id=" + encodeURIComponent(p.id));
+      if (!r.ok) throw new Error();
+      if (b.dataset.pact === "no") toast("Entry rejected");
+    } catch {
+      toast("Saved, but couldn't clear the waiting entry. Tap Reject on it to remove it.", true);
+    }
+    loadPending();
+  });
+
   // ---------- Start ----------
   (async () => {
     $("repo").value = cfg.repo;
@@ -327,6 +423,7 @@
       await fetchData();
       renderList();
       show("app");
+      loadPending();
     } catch (e) {
       $("loginMsg").textContent = e.message;
       show("login");

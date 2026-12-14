@@ -182,6 +182,35 @@ details[open] tbody tr { animation: rowin .45s var(--ease) both; animation-delay
 .val .b { color: var(--pitch); font-weight: 600; }
 @media (max-width: 600px) { .brow { grid-template-columns: minmax(0, 1fr); } .val { grid-column: 1; } }
 
+/* Self-entry form */
+.give { display: grid; gap: 12px; margin-top: 14px; padding: 16px; border-radius: 14px; background: var(--bg); border: 1px solid rgba(230, 57, 70, .35); animation: rise .4s var(--ease) both; }
+.give[hidden] { display: none; }
+.give label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
+.give .chk { display: flex; gap: 10px; align-items: center; font-weight: 400; }
+.give .chk input { width: 20px; min-height: 20px; height: 20px; accent-color: var(--red); }
+.give .cta { margin-top: 0; }
+.grow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 520px) { .grow { grid-template-columns: minmax(0, 1fr); } }
+.ghint { margin: 0; color: var(--muted); font-size: .92rem; }
+.give input[type=text], .give input[type=number] {
+  width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid rgba(243, 239, 228, .25); background: var(--card); color: var(--ink); font: 16px Barlow, system-ui, sans-serif;
+}
+.give input:focus { outline: 2px solid var(--red2); outline-offset: 1px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.fmsg { margin: 0; min-height: 1.2em; font-size: .92rem; }
+.fmsg.ok { color: var(--pitch); }
+.fmsg.err { color: var(--red2); }
+
+/* Contributors list */
+.dl { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+.dl:empty { display: none; }
+.dl li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+.dl b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dl em { font-style: normal; font-size: .78rem; color: var(--pitch); background: rgba(216, 196, 142, .12); padding: 2px 8px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
+details[open] .dl li { animation: rowin .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.dnone { margin: 8px 0 0; }
+
 .contact { color: var(--muted); margin-top: 40px; }
 .footer { color: var(--muted); font-size: .85rem; padding: 24px 20px 40px; }
 
