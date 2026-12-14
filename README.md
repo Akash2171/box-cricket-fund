@@ -45,6 +45,17 @@ Then you can add/edit/delete matches, record payments and expenses. Each save is
 
 If you also edit files on your computer, run `git pull` first so you have the latest changes made from the organiser page.
 
+### Let contributors add their own name (one-time Cloudflare setup)
+Contributors tap **"I've paid – add my name"** on the site and enter their name and amount.
+Entries wait in **Waiting for confirmation** on the organiser page until you Approve (adds them to the
+contributor list and to "raised") or Reject them.
+
+This needs free Cloudflare KV storage, set up once:
+1. Cloudflare dashboard → **Storage & Databases → KV** → **Create** → name it `box-cricket-donations`.
+2. **Workers & Pages → box-cricket-fund → Settings → Bindings → Add → KV namespace**.
+   Variable name: `DONATIONS` · KV namespace: `box-cricket-donations` → **Save**.
+3. **Deployments** tab → on the latest deployment, **⋯ → Retry deployment** (bindings apply to new deployments).
+
 ### Or edit the file directly on GitHub
 Open `data/events.json` on github.com, click the ✏️ pencil icon, edit, then click **Commit changes**.
 
