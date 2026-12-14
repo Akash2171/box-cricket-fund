@@ -14,8 +14,8 @@
       "upiId": "",
       "perPlayer": 150,
       "target": 2400,
-      "raised": 150,
-      "contributors": 1,
+      "raised": 300,
+      "contributors": 2,
       "notes": "",
       "expenses": [
         {
@@ -30,6 +30,11 @@
           "amount": 150,
           "date": "2026-12-14",
           "ref": "Umang Gajjar"
+        },
+        {
+          "name": "Bhagnani ansh",
+          "amount": 150,
+          "date": "2026-12-14"
         }
       ]
     }
