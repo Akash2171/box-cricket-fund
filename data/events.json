@@ -3,27 +3,5 @@
   "tagline": "Play together. Pay together. Every rupee accounted for.",
   "currency": "₹",
   "contactNote": "Questions about the fund? Message the organiser on the group chat.",
-  "events": [
-    {
-      "id": "2026-12-20-weekend",
-      "title": "Weekend Box Cricket – Match Day 3",
-      "date": "2026-12-20",
-      "time": "7:00 AM – 10:00 AM",
-      "venue": "Sample Turf Arena (replace with real venue)",
-      "fundraisingLink": "https://example.com/replace-with-your-payment-link",
-      "upiId": "yourname@upi",
-      "perPlayer": 300,
-      "target": 6000,
-      "raised": 4200,
-      "contributors": 14,
-      "notes": "Bring white T-shirts. Teams will be picked at the venue.",
-      "expenses": [
-        {
-          "item": "Turf booking advance",
-          "amount": 2000,
-          "date": "2026-12-10"
-        }
-      ]
-    }
-  ]
+  "events": []
 }
