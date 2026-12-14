@@ -14,8 +14,8 @@
       "upiId": "aksawsm@ybl",
       "perPlayer": 150,
       "target": 2400,
-      "raised": 300,
-      "contributors": 2,
+      "raised": 310,
+      "contributors": 3,
       "notes": "",
       "expenses": [
         {
@@ -33,6 +33,11 @@
         {
           "name": "Hitesh Sharma",
           "amount": 150,
+          "date": "2026-12-14"
+        },
+        {
+          "name": "HITESH GIRDHARLAL SHARMA",
+          "amount": 10,
           "date": "2026-12-14"
         }
       ]
