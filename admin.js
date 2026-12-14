@@ -93,7 +93,8 @@
             branch: cfg.branch
           });
           sha = r.content.sha;
-          toast("Saved ✓ The public site updates in about a minute.");
+          const live = await pushLive();
+          toast(live ? "Saved ✓ Live on the site within seconds." : "Saved ✓ The public site updates in about a minute.");
           return true;
         } catch (e) {
           if (e.message !== "conflict" || attempt === 1) throw e;
@@ -104,6 +105,24 @@
       return false;
     } finally {
       setBusy(false);
+    }
+  }
+
+  // Copy the latest data to the site's live store (Cloudflare KV) so it shows immediately.
+  let liveText = "";
+  async function pushLive() {
+    const txt = JSON.stringify(data, null, 2) + "\n";
+    if (txt === liveText) return true;
+    try {
+      const r = await fetch("/api/data", {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${cfg.token}`, "content-type": "application/json" },
+        body: txt
+      });
+      if (r.ok) liveText = txt;
+      return r.ok;
+    } catch {
+      return false;
     }
   }
 
@@ -123,6 +142,7 @@
       renderList();
       show("app");
       loadPending();
+      pushLive();
       toast("Signed in ✓");
     } catch (err) {
       $("loginMsg").textContent = err.message === "conflict" ? "Unexpected error. Try again." : err.message;
@@ -346,6 +366,7 @@
 
   // ---------- Self-entered contributions waiting for approval ----------
   let pendingItems = [];
+  let pendingLoadedOnce = false;
   const api = (method, q = "") =>
     fetch("/api/donations" + q, { method, cache: "no-store", headers: { Authorization: `Bearer ${cfg.token}` } });
 
@@ -367,7 +388,14 @@
       return;
     }
     if (!r.ok) return;
+    const before = new Set(pendingItems.map((p) => p.id));
     pendingItems = (await r.json()).pending || [];
+    const fresh = pendingItems.filter((p) => !before.has(p.id));
+    if (pendingLoadedOnce && fresh.length) {
+      toast(fresh.length === 1 ? `New contribution waiting: ${fresh[0].name} · ${money(num(fresh[0].amount))}` : `${fresh.length} new contributions waiting`);
+    }
+    pendingLoadedOnce = true;
+    document.title = (pendingItems.length ? `(${pendingItems.length}) ` : "") + "Organiser – Box Cricket Fund";
     $("pendingBox").hidden = !pendingItems.length;
     const title = (eid) => (data.events.find((e) => e.id === eid) || {}).title || "Unknown match";
     $("pending").innerHTML = pendingItems.map((p) => `
@@ -384,6 +412,14 @@
   }
 
   $("refreshPend").addEventListener("click", loadPending);
+
+  // Watch for new self-entered contributions while the organiser page is open.
+  setInterval(() => {
+    if (!document.hidden && cfg.token && data && $("app").hidden === false) loadPending();
+  }, 20000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && cfg.token && data) loadPending();
+  });
 
   $("pending").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-pact]");
@@ -424,6 +460,7 @@
       renderList();
       show("app");
       loadPending();
+      pushLive(); // keep the live copy in step with GitHub (e.g. after a direct edit there)
     } catch (e) {
       $("loginMsg").textContent = e.message;
       show("login");

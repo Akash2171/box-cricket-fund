@@ -2,25 +2,7 @@
 // Contributors submit their own name + amount; entries wait in KV until the organiser approves them.
 // Needs a KV namespace bound to this Pages project as DONATIONS.
 
-const OWNER = "akash2171"; // GitHub account that owns the repo = organiser
-
-const json = (o, status = 200) =>
-  new Response(JSON.stringify(o), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
-  });
-
-// Organiser = whoever sends a valid GitHub token belonging to the repo owner.
-async function isAdmin(request, env) {
-  const auth = request.headers.get("authorization") || "";
-  if (!/^Bearer\s+\S+$/.test(auth)) return false;
-  const r = await fetch("https://api.github.com/user", {
-    headers: { Authorization: auth, Accept: "application/vnd.github+json", "User-Agent": "box-cricket-fund" }
-  });
-  if (!r.ok) return false;
-  const u = await r.json();
-  return String(u.login || "").toLowerCase() === (env.OWNER || OWNER).toLowerCase();
-}
+import { json, isAdmin } from "../../lib/auth.js";
 
 async function listAll(env, prefix) {
   const items = [];
@@ -60,10 +42,10 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Please enter your name and an amount between 1 and 1,00,000." }, 400);
   }
 
-  // The match must exist on the site.
+  // The match must exist on the site (live copy first, then the built file).
   try {
-    const r = await env.ASSETS.fetch(new URL("/data/events.json", request.url));
-    const d = await r.json();
+    const live = await env.DONATIONS.get("data");
+    const d = live ? JSON.parse(live) : await (await env.ASSETS.fetch(new URL("/data/events.json", request.url))).json();
     if (!(d.events || []).some((e) => e.id === event)) return json({ error: "That match was not found." }, 400);
   } catch { /* if the check fails, still accept: organiser reviews everything */ }
 
