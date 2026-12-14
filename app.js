@@ -96,7 +96,7 @@
           <label>Your name<input name="name" type="text" maxlength="40" required autocomplete="name"></label>
           <label>Amount paid (${esc(cur)})<input name="amount" type="number" min="1" max="100000" inputmode="numeric" required value="${esc(ev.perPlayer || "")}"></label>
         </div>
-        <label>UPI transaction ID <span class="muted">(optional, helps the organiser match it)</span><input name="ref" type="text" maxlength="30" autocomplete="off"></label>
+        <label><span>UPI transaction ID <span class="muted">(optional, helps the organiser match it)</span></span><input name="ref" type="text" maxlength="30" autocomplete="off"></label>
         <label class="chk"><input name="anon" type="checkbox"> Show me as “Anonymous” on the site</label>
         <input name="website" class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="cta"><button class="btn" type="submit">Submit</button><button class="btn ghost" type="button" data-close-give>Cancel</button></div>
