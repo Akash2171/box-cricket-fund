@@ -141,7 +141,8 @@
       $("loginMsg").textContent = "";
       renderList();
       show("app");
-      loadPending();
+      loadPending(true);
+      loadVisits();
       pushLive();
       toast("Signed in ✓");
     } catch (err) {
@@ -370,11 +371,29 @@
   const api = (method, q = "") =>
     fetch("/api/donations" + q, { method, cache: "no-store", headers: { Authorization: `Bearer ${cfg.token}` } });
 
-  async function loadPending() {
+  // Entries already approved/rejected here: never show them again, even if the server copy lags.
+  const handled = new Set();
+
+  async function loadVisits() {
+    const el = $("visits");
+    try {
+      const r = await fetch("/api/visits", { cache: "no-store", headers: { Authorization: `Bearer ${cfg.token}` } });
+      if (!r.ok) throw new Error();
+      const v = await r.json();
+      const n = (x) => Number(x).toLocaleString("en-IN");
+      el.textContent = v.since
+        ? `Visitors: ${n(v.visitors)} · Today: ${n(v.today)} · Counting since ${new Date(v.since + "T00:00").toLocaleDateString("en-IN", { dateStyle: "medium" })}`
+        : "Visitors: none counted yet";
+      el.hidden = false;
+    } catch { el.hidden = true; }
+  }
+
+  // sync = rebuild the waiting list from the stored entries (limited per day, so not on every poll).
+  async function loadPending(sync) {
     const note = $("pendNote");
     note.hidden = true;
     let r;
-    try { r = await api("GET"); } catch { return; }
+    try { r = await api("GET", sync === true ? "?sync=1" : ""); } catch { return; }
     if (r.status === 503 || r.status === 404 || r.status === 405) {
       $("pendingBox").hidden = true;
       note.hidden = false;
@@ -389,7 +408,7 @@
     }
     if (!r.ok) return;
     const before = new Set(pendingItems.map((p) => p.id));
-    pendingItems = (await r.json()).pending || [];
+    pendingItems = ((await r.json()).pending || []).filter((p) => !handled.has(p.id));
     const fresh = pendingItems.filter((p) => !before.has(p.id));
     if (pendingLoadedOnce && fresh.length) {
       toast(fresh.length === 1 ? `New contribution waiting: ${fresh[0].name} · ${money(num(fresh[0].amount))}` : `${fresh.length} new contributions waiting`);
@@ -411,11 +430,12 @@
       </div>`).join("");
   }
 
-  $("refreshPend").addEventListener("click", loadPending);
+  $("refreshPend").addEventListener("click", () => loadPending(true));
 
   // Watch for new self-entered contributions while the organiser page is open.
+  let polls = 0;
   setInterval(() => {
-    if (!document.hidden && cfg.token && data && $("app").hidden === false) loadPending();
+    if (!document.hidden && cfg.token && data && $("app").hidden === false) loadPending(++polls % 15 === 0);
   }, 20000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && cfg.token && data) loadPending();
@@ -438,14 +458,16 @@
         (ev.donors = ev.donors || []).push(donor);
       }, `Approve contribution ${num(p.amount)} from ${p.name}`);
       if (!ok) return;
+      handled.add(p.id);
       renderList();
     }
     try {
       const r = await api("DELETE", "?id=" + encodeURIComponent(p.id));
       if (!r.ok) throw new Error();
+      handled.add(p.id);
       if (b.dataset.pact === "no") toast("Entry rejected");
     } catch {
-      toast("Saved, but couldn't clear the waiting entry. Tap Reject on it to remove it.", true);
+      toast(b.dataset.pact === "ok" ? "Approved, but couldn't clear the waiting entry. If it shows again after a reload, tap Reject on it." : "Couldn't reject the entry. Please try again.", true);
     }
     loadPending();
   });
@@ -459,7 +481,8 @@
       await fetchData();
       renderList();
       show("app");
-      loadPending();
+      loadPending(true);
+      loadVisits();
       pushLive(); // keep the live copy in step with GitHub (e.g. after a direct edit there)
     } catch (e) {
       $("loginMsg").textContent = e.message;

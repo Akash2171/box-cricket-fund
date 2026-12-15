@@ -333,6 +333,23 @@
     }
   }
 
+  // Count this browser once per day (the organiser's own browser is skipped).
+  (async () => {
+    try {
+      const admin = JSON.parse(localStorage.getItem("bcf-admin") || "{}");
+      if (admin && admin.token) return;
+      const today = new Date().toDateString();
+      const last = localStorage.getItem("bcf-visit");
+      if (last === today) return;
+      localStorage.setItem("bcf-visit", today);
+      await fetch("/api/visits", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ first: !last })
+      });
+    } catch { /* storage blocked or offline: don't count */ }
+  })();
+
   refresh();
   setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });

@@ -15,12 +15,31 @@ async function listAll(env, prefix) {
   return items;
 }
 
+// The free plan allows few list() calls per day but many reads, so pages poll one saved
+// copy of the waiting list. The p: keys stay the source of truth; the copy is rebuilt
+// from them on every change and whenever the organiser page asks for a sync.
+const INDEX = "pending";
+const byTime = (a, b) => String(a.at).localeCompare(String(b.at));
+
+async function rebuild(env, { add, drop } = {}) {
+  let items = await listAll(env, "p:");
+  // list() can lag a moment behind a write, so apply this change explicitly.
+  if (add && !items.some((x) => x.id === add.id)) items.push(add);
+  if (drop) items = items.filter((x) => x.id !== drop);
+  items.sort(byTime);
+  const txt = JSON.stringify(items);
+  if (txt !== (await env.DONATIONS.get(INDEX))) await env.DONATIONS.put(INDEX, txt);
+  return items;
+}
+
 export async function onRequestGet({ request, env }) {
   if (!env.DONATIONS) return json({ error: "not_configured" }, 503);
   const wantsAdmin = !!request.headers.get("authorization");
   if (wantsAdmin && !(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401);
 
-  const items = (await listAll(env, "p:")).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const sync = wantsAdmin && new URL(request.url).searchParams.has("sync");
+  const saved = sync ? null : await env.DONATIONS.get(INDEX);
+  const items = saved ? JSON.parse(saved) : await rebuild(env);
   if (wantsAdmin) return json({ pending: items });
   // Public view: no ids or transaction refs.
   return json({
@@ -64,9 +83,10 @@ export async function onRequestPost({ request, env }) {
   }
 
   const id = `p:${event}:${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
-  await env.DONATIONS.put(id, "", {
-    metadata: { event, name, amount, ref, anon: !!b.anon, at: new Date().toISOString() }
-  });
+  const metadata = { event, name, amount, ref, anon: !!b.anon, at: new Date().toISOString() };
+  await env.DONATIONS.put(id, "", { metadata });
+  // The entry is saved; if this fails the organiser page's next sync picks it up.
+  try { await rebuild(env, { add: { id, ...metadata } }); } catch {}
   return json({ ok: true });
 }
 
@@ -76,5 +96,6 @@ export async function onRequestDelete({ request, env }) {
   const id = new URL(request.url).searchParams.get("id") || "";
   if (!id.startsWith("p:")) return json({ error: "bad id" }, 400);
   await env.DONATIONS.delete(id);
+  try { await rebuild(env, { drop: id }); } catch {}
   return json({ ok: true });
 }
