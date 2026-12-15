@@ -348,7 +348,20 @@
         body: JSON.stringify({ first: !last })
       });
     } catch { /* storage blocked or offline: don't count */ }
-  })();
+  })().then(showVisitors);
+
+  async function showVisitors() {
+    try {
+      const r = await fetch("/api/visits", { cache: "no-store" });
+      if (!r.ok) return;
+      const n = Number((await r.json()).visitors) || 0;
+      if (n < 1) return;
+      $("visitorNum").textContent = n.toLocaleString("en-IN");
+      $("visitorWord").textContent = n === 1 ? "visitor" : "visitors";
+      $("visitors").hidden = false;
+    } catch { /* keep whatever is shown */ }
+  }
+  setInterval(() => { if (!document.hidden) showVisitors(); }, 5 * 60 * 1000);
 
   refresh();
   setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);

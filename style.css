@@ -226,6 +226,8 @@ details[open] .dl li { animation: rowin .45s var(--ease) both; animation-delay: 
 .toast.on { transform: translate(-50%, 0); }
 
 .contact { color: var(--muted); margin-top: 40px; }
+.visitors { margin: 16px 0 0; color: var(--muted); }
+.visitors b { color: var(--ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .footer { color: var(--muted); font-size: .85rem; padding: 24px 20px 40px; }
 
 /* Scene animation */
