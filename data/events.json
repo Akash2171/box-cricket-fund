@@ -3,45 +3,5 @@
   "tagline": "Play together. Pay together. Every rupee accounted for.",
   "currency": "₹",
   "contactNote": "Questions about the fund? Message the organiser on the group chat.",
-  "events": [
-    {
-      "id": "2026-12-19-19th-dec-2026-plantex-box-cric",
-      "title": "19th Dec 2026 - Plantex Box Cricket",
-      "date": "2026-12-19",
-      "time": "7 PM - 9 PM",
-      "venue": "To be announced",
-      "fundraisingLink": "",
-      "upiId": "",
-      "perPlayer": 150,
-      "target": 2400,
-      "raised": 450,
-      "contributors": 3,
-      "notes": "",
-      "expenses": [
-        {
-          "item": "Turf charges",
-          "amount": 2400,
-          "date": "2026-12-19"
-        }
-      ],
-      "donors": [
-        {
-          "name": "Umang Gajjar",
-          "amount": 150,
-          "date": "2026-12-14",
-          "ref": "Umang Gajjar"
-        },
-        {
-          "name": "Bhagnani ansh",
-          "amount": 150,
-          "date": "2026-12-14"
-        },
-        {
-          "name": "Akash Panchal",
-          "amount": 150,
-          "date": "2026-12-14"
-        }
-      ]
-    }
-  ]
+  "events": []
 }
