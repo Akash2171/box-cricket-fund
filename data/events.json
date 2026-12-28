@@ -14,8 +14,8 @@
       "upiId": "",
       "perPlayer": 150,
       "target": 3200,
-      "raised": 0,
-      "contributors": 0,
+      "raised": 150,
+      "contributors": 1,
       "notes": "150 Rs Minimum\n\nIf you want to contribute more, will appreciates.",
       "expenses": [
         {
@@ -24,7 +24,13 @@
           "date": "2027-01-01"
         }
       ],
-      "donors": []
+      "donors": [
+        {
+          "name": "Umang Gajjar",
+          "amount": 150,
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "2026-12-26-26th-december-2026",
