@@ -3,5 +3,104 @@
   "tagline": "Play together. Pay together. Every rupee accounted for.",
   "currency": "₹",
   "contactNote": "Questions about the fund? Message the organiser on the group chat.",
-  "events": []
+  "events": [
+    {
+      "id": "2026-12-26-26th-december-2026",
+      "title": "26th December 2026  -",
+      "date": "2026-12-26",
+      "time": "7 PM - 9 PM",
+      "venue": "",
+      "fundraisingLink": "",
+      "upiId": "",
+      "perPlayer": 150,
+      "target": 3000,
+      "raised": 0,
+      "contributors": 0,
+      "notes": "",
+      "expenses": [
+        {
+          "item": "Turf booking",
+          "amount": 3000,
+          "date": "2026-12-26"
+        }
+      ],
+      "donors": [
+        {
+          "name": "Umang Gajjar",
+          "amount": 1500,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Prathmesh",
+          "amount": 1500,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Bhavesh Jogi",
+          "amount": 300,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Karan Bhahmbhatt",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Poojan Panchal",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Ankit Nagar",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Paras Sakhare",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Rakesh bhai",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Smit",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Aryan Myakal",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Pavandeep",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Sachin",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Bahubali",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Ansh",
+          "amount": 150,
+          "date": "2026-12-26"
+        },
+        {
+          "name": "Hitesh",
+          "amount": 150,
+          "date": "2026-12-26"
+        }
+      ]
+    }
+  ]
 }
