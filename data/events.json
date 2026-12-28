@@ -14,8 +14,8 @@
       "upiId": "",
       "perPlayer": 150,
       "target": 3000,
-      "raised": 0,
-      "contributors": 0,
+      "raised": 5250,
+      "contributors": 16,
       "notes": "",
       "expenses": [
         {
@@ -99,6 +99,11 @@
           "name": "Hitesh",
           "amount": 150,
           "date": "2026-12-26"
+        },
+        {
+          "name": "Akash",
+          "amount": 150,
+          "date": "2026-12-28"
         }
       ]
     }
