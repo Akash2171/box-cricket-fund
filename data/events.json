@@ -6,8 +6,8 @@
   "events": [
     {
       "id": "2027-01-01-01st-january-2026",
-      "title": "02nd January 2026 -",
-      "date": "2027-01-02",
+      "title": "01st January 2026 -",
+      "date": "2027-01-01",
       "time": "7 PM - 9 PM",
       "venue": "VYBE Sports Arena",
       "fundraisingLink": "",
@@ -20,7 +20,7 @@
       "expenses": [
         {
           "item": "Turf Booking",
-          "amount": 3200,
+          "amount": 2600,
           "date": "2027-01-01"
         }
       ],
