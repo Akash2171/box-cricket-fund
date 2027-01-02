@@ -14,8 +14,8 @@
       "upiId": "",
       "perPlayer": 150,
       "target": 3200,
-      "raised": 450,
-      "contributors": 3,
+      "raised": 600,
+      "contributors": 4,
       "notes": "150 Rs Minimum\n\nIf you want to contribute more, will appreciates.",
       "expenses": [
         {
@@ -37,6 +37,11 @@
         },
         {
           "name": "Chintanbhai",
+          "amount": 150,
+          "date": "2027-01-02"
+        },
+        {
+          "name": "Rajan",
           "amount": 150,
           "date": "2027-01-02"
         }
