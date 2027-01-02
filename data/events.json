@@ -14,8 +14,8 @@
       "upiId": "",
       "perPlayer": 150,
       "target": 2600,
-      "raised": 600,
-      "contributors": 4,
+      "raised": 750,
+      "contributors": 5,
       "notes": "150 Rs Minimum\n\nIf you want to contribute more, will appreciates.",
       "expenses": [
         {
@@ -42,6 +42,11 @@
         },
         {
           "name": "bhavesh jogi",
+          "amount": 150,
+          "date": "2027-01-02"
+        },
+        {
+          "name": "Akash",
           "amount": 150,
           "date": "2027-01-02"
         }
